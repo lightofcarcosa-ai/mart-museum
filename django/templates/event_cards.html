@@ -1,0 +1,21 @@
+{% for event in events %}
+<li class="card event-card" data-card>
+  {% if event.image %}
+  <a class="card__img" href="{{ event.image.url }}" data-zoom data-caption="{{ event.title }}">
+    <img src="{{ event.image.url }}" alt="{{ event.title }}" loading="lazy" decoding="async" style="--event-crop-x:{{ event.crop_x }}%;--event-crop-y:{{ event.crop_y }}%;--event-crop-zoom:{{ event.crop_zoom }}%;">
+  </a>
+  {% endif %}
+  <div class="card__body">
+    <div class="card__meta">
+      {% if event.event_date_text %}<span>{{ event.event_date_text }}</span>{% endif %}
+      {% if event.category %}<span class="card__tag">{{ event.category }}</span>{% endif %}
+    </div>
+    <h3 class="card__title">{{ event.title }}</h3>
+    <p class="card__text">{{ event.summary|linebreaksbr }}</p>
+    {% if event.details %}<details class="news__details"><summary>Подробнее</summary><p>{{ event.details|linebreaksbr }}</p></details>{% endif %}
+    {% if event.public_url %}<a class="card__buy" href="{{ event.public_url }}" target="_blank" rel="noopener noreferrer">{{ event.link_text|default:"Подробнее" }} →</a>{% endif %}
+  </div>
+</li>
+{% empty %}
+<li class="card event-card event-card--empty"><div class="card__body"><p>Новых событий пока нет.</p></div></li>
+{% endfor %}

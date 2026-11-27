@@ -1,0 +1,18 @@
+.event-preview { margin: 0 12px 16px; }
+.event-preview__card {
+  width: min(100%, 410px);
+  box-sizing: border-box;
+  color: #fff;
+  background: #141414;
+  border: 1px solid #444;
+  overflow-wrap: anywhere;
+}
+.event-preview__card [hidden] { display: none !important; }
+.event-preview__card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.event-preview__frame { overflow: hidden; }
+.event-preview__body { padding: 16px; }
+.event-preview__meta { display: flex; flex-wrap: wrap; gap: 8px; color: #bdbdbd; }
+.event-preview__card h3 { font-size: 1.2rem; color: white; margin: 10px 0; }
+.event-preview__card p { white-space: pre-wrap; margin: 8px 0; color: white; }
+.event-preview__link { display: block; margin-top: 12px; color: #8deb00; }
+#id_crop_x[type="range"], #id_crop_y[type="range"], #id_crop_zoom[type="range"] { width: min(100%, 300px); margin-right: 10px; }

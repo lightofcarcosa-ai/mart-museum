@@ -1,0 +1,15 @@
+.banner-crop-panel { padding: 12px; }
+.banner-crop-panel label { display: block; margin-bottom: 10px; }
+.banner-crop-preview { width: min(100%, 1280px); }
+.banner-crop-preview--mobile {
+  width: min(100%, 390px);
+  aspect-ratio: 4 / 5;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 55fr) minmax(0, 45fr);
+}
+.banner-crop-preview--mobile .banner-story__text { font-size: clamp(10px, 3.5cqw, 16px); padding: 4cqw; }
+.banner-crop-preview--mobile .banner-story__text h2 { font-size: clamp(16px, 6cqw, 34px); }
+.banner-crop-preview--image-only { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.banner-crop-preview [hidden] { display: none !important; }
+.banner-crop-preview .banner-story__ticket { width: fit-content; }
+.banner-crop-range { width: min(100%, 300px); margin-right: 10px; }

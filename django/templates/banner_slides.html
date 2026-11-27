@@ -1,0 +1,33 @@
+{% for banner in banners %}
+<li class="bn__slide" data-astro-cid-ahypzo3d aria-roledescription="слайд" aria-label="{{ forloop.counter }} из {{ banners|length }}">
+  {% if banner.text_layout %}
+  <article class="banner-story">
+    <div class="banner-story__text">
+      <img class="banner-story__logo" src="/brand-logo-white.YAgI7JCG.svg" alt="М’АРТ" width="100" height="33">
+      <div>
+        {% if banner.eyebrow %}<p class="banner-story__eyebrow">{{ banner.eyebrow }}</p>{% endif %}
+        <h2>{{ banner.title }}</h2>
+        {% if banner.subtitle %}<p class="banner-story__subtitle">{{ banner.subtitle }}</p>{% endif %}
+      </div>
+      <div class="banner-story__footer">
+        {% if banner.date_text %}<p class="banner-story__date">{{ banner.date_text }}</p>{% endif %}
+        {% if banner.public_url %}<a href="{{ banner.public_url }}" class="banner-story__ticket">{{ banner.ticket_label|default:"Купить билет" }} ↗</a>{% endif %}
+      </div>
+    </div>
+    <div class="banner-story__art" style="--crop-x:{{ banner.crop_x }}%;--crop-y:{{ banner.crop_y }}%;--crop-zoom:{{ banner.crop_zoom }}%;">
+      <picture>
+        <source media="(max-width: 767px)" srcset="{{ banner.mobile_photo_url }}?size=mobile">
+        <img src="{{ banner.desktop_photo_url }}?size=desktop" alt="{{ banner.alt_text|default:banner.title }}" loading="eager">
+      </picture>
+    </div>
+  </article>
+  {% else %}
+  {% if banner.public_url %}<a class="bn__link" data-astro-cid-ahypzo3d href="{{ banner.public_url }}" target="_blank" rel="noopener noreferrer">{% else %}<div class="bn__link" data-astro-cid-ahypzo3d>{% endif %}
+  <picture data-astro-cid-ahypzo3d>
+    <source media="(max-width: 767px)" srcset="{{ banner.mobile_photo_url }}?size=mobile" data-astro-cid-ahypzo3d>
+    <img src="{{ banner.desktop_photo_url }}?size=desktop" alt="{{ banner.alt_text|default:banner.title }}" loading="eager" data-astro-cid-ahypzo3d>
+  </picture>
+  {% if banner.public_url %}</a>{% else %}</div>{% endif %}
+  {% endif %}
+</li>
+{% endfor %}
