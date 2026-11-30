@@ -1,0 +1,16 @@
+/* Reveal the entire colored shape with the same timing as the title text. */
+.page-title-accent {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .page-title-accent {
+    clip-path: inset(-100% 0 -100% 100%);
+    transition: clip-path 1s var(--ease-out);
+  }
+  .js :is(.pt__title, .ab__title):has([data-mask].is-in) > .page-title-accent {
+    clip-path: inset(-100% 0 -100% 0);
+  }
+}
