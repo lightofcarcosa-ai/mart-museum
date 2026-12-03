@@ -1,0 +1,19 @@
+.pt__title > [data-mask] { display: block; overflow-wrap: normal; }
+@media (width <= 767px) { .pt__title { font-size: clamp(1.1rem, 5.2vw, 2rem); } }
+.offers { padding-bottom: clamp(3rem, 7vw, 7rem); }
+.offers__nav { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 clamp(2rem, 5vw, 4.5rem); }
+.offers__nav a { padding: .55rem .85rem; border: 1px solid var(--c-line); border-radius: 2rem; font-size: .875rem; }
+.offers__nav a:hover, .offers__nav a:focus-visible { border-color: var(--c-accent); }
+.offer { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding: clamp(1.75rem, 5vw, 4rem) 0; border-top: 1px solid var(--c-line); scroll-margin-top: 2rem; }
+.offer:nth-of-type(even) .offer-gallery { min-width: 0; }
+[data-theme="light"] .offer-gallery__window { background-color: #fff; }
+.offer-gallery__window { background-color: #000; overflow: hidden; aspect-ratio: 4 / 3; touch-action: pan-y pinch-zoom; }
+.offer-gallery__track { display: flex; width: 100%; height: 100%; transition: transform .55s var(--ease-out); }
+.offer-gallery img { display: block; flex: 0 0 100%; min-width: 0; width: 100%; height: 100%; object-fit: contain; }
+.offer-gallery__controls:not([hidden]) { display: flex; align-items: center; justify-content: flex-end; gap: .6rem; margin-top: .45rem; }
+.offer-gallery__controls button { display: grid; place-items: center; min-width: 44px; height: 44px; padding: .3rem; background: transparent; color: inherit; border: 0; cursor: pointer; }
+.offer-gallery__controls button:hover, .offer-gallery__controls button:focus-visible { color: var(--c-accent-text); }
+.offer-gallery__controls svg { width: 2.3rem; height: auto; fill: currentColor; }
+.offer-gallery__controls span { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
+@media (width <= 767px) { .offer { grid-template-columns: 1fr; } .offer:nth-of-type(even) .offer-gallery { order: initial; } }
+@media (prefers-reduced-motion: reduce) { .offer-gallery__track { transition: none; } }
