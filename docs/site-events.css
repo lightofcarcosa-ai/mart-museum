@@ -97,10 +97,11 @@
 @media (max-width: 767px) {
   .bnr .banner-story {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 55fr) minmax(0, 45fr);
+    grid-template-rows: minmax(0, 45fr) minmax(0, 55fr);
     aspect-ratio: 4 / 5;
   }
-  .bnr .banner-story__text { font-size: clamp(10px, 3.5cqw, 16px); padding: 4cqw; }
+  .bnr .banner-story__art { order: -1; }
+.bnr .banner-story__text { font-size: clamp(10px, 3.5cqw, 16px); padding: 4cqw; }
   .bnr .banner-story__text h2 { font-size: clamp(16px, 6cqw, 34px); }
 }
 

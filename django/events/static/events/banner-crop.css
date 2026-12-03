@@ -5,8 +5,9 @@
   width: min(100%, 390px);
   aspect-ratio: 4 / 5;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 55fr) minmax(0, 45fr);
+  grid-template-rows: minmax(0, 45fr) minmax(0, 55fr);
 }
+.banner-crop-preview--mobile .banner-story__art { order: -1; }
 .banner-crop-preview--mobile .banner-story__text { font-size: clamp(10px, 3.5cqw, 16px); padding: 4cqw; }
 .banner-crop-preview--mobile .banner-story__text h2 { font-size: clamp(16px, 6cqw, 34px); }
 .banner-crop-preview--image-only { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
