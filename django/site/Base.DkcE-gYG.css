@@ -12,6 +12,6 @@
 @media (width <= 1099px) {
   .hdr__nav[data-astro-cid-nen7h5rs] a[href="special-projects.html"] {
     white-space: normal;
-    font-size: clamp(24px, 7vw, 60px);
+    inline-size: min-content;
   }
 }

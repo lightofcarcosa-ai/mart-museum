@@ -17,3 +17,14 @@
 .offer-gallery__controls span { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
 @media (width <= 767px) { .offer { grid-template-columns: 1fr; } .offer:nth-of-type(even) .offer-gallery { order: initial; } }
 @media (prefers-reduced-motion: reduce) { .offer-gallery__track { transition: none; } }
+
+@media (width <= 767px) {
+  .offer__booking .btn {
+    width: fit-content;
+    min-height: 36px;
+    height: auto;
+    padding: .4rem .8rem;
+    font-size: .875rem;
+    line-height: 1.2;
+  }
+}
