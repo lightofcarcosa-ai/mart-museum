@@ -28,3 +28,5 @@
     line-height: 1.2;
   }
 }
+
+#offers-title { margin-bottom: clamp(1rem, 3vw, 2rem); }
